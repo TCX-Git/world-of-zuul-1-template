@@ -15,18 +15,7 @@ public class UnknownCommand extends Command
      */
     public UnknownCommand(String secondWord)
     {
-        super(null, secondWord);
-    }
-
-    /**
-     * 判断该命令是否无法识别。
-     *
-     * @return 始终返回 true
-     */
-    @Override
-    public boolean isUnknown()
-    {
-        return true;
+        super(secondWord);
     }
 
     /**

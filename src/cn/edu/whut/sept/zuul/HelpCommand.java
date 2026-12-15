@@ -15,7 +15,7 @@ public class HelpCommand extends Command
      */
     public HelpCommand(String secondWord)
     {
-        super("help", secondWord);
+        super(secondWord);
     }
 
     /**

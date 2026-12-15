@@ -16,7 +16,7 @@ public class QuitCommand extends Command
      */
     public QuitCommand(String secondWord)
     {
-        super("quit", secondWord);
+        super(secondWord);
     }
 
     /**

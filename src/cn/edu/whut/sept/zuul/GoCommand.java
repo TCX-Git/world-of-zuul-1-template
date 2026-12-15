@@ -15,7 +15,7 @@ public class GoCommand extends Command
      */
     public GoCommand(String secondWord)
     {
-        super("go", secondWord);
+        super(secondWord);
     }
 
     /**

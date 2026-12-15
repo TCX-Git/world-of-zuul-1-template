@@ -2,7 +2,7 @@ package cn.edu.whut.sept.zuul;
 
 /**
  * 所有游戏命令的抽象基类。
- * 每条命令保存命令词和可选的第二个单词，并封装自身的执行逻辑。
+ * 每条命令保存可选的第二个单词，并封装自身的执行逻辑。
  * 新增命令时继承本类并在 CommandWords 中注册即可，无需修改 Game 的命令分派代码。
  *
  * @author TCX
@@ -10,29 +10,16 @@ package cn.edu.whut.sept.zuul;
  */
 public abstract class Command
 {
-    private final String commandWord;
     private final String secondWord;
 
     /**
      * 创建一条命令。
      *
-     * @param commandWord 命令词
      * @param secondWord 命令的第二个单词，没有时为 null
      */
-    protected Command(String commandWord, String secondWord)
+    protected Command(String secondWord)
     {
-        this.commandWord = commandWord;
         this.secondWord = secondWord;
-    }
-
-    /**
-     * 返回命令词。
-     *
-     * @return 命令词
-     */
-    public String getCommandWord()
-    {
-        return commandWord;
     }
 
     /**
@@ -43,16 +30,6 @@ public abstract class Command
     public String getSecondWord()
     {
         return secondWord;
-    }
-
-    /**
-     * 判断该命令是否无法识别。
-     *
-     * @return 无法识别时返回 true，否则返回 false
-     */
-    public boolean isUnknown()
-    {
-        return false;
     }
 
     /**
