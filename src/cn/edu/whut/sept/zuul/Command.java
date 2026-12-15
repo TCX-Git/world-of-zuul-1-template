@@ -1,33 +1,34 @@
 package cn.edu.whut.sept.zuul;
 
 /**
- * 该类表示玩家输入的一条命令，保存命令词和可选的第二个单词。
- * 命令由解析器根据玩家输入生成，并由游戏主控类负责执行。
+ * 所有游戏命令的抽象基类。
+ * 每条命令保存命令词和可选的第二个单词，并封装自身的执行逻辑。
+ * 新增命令时继承本类并在 CommandWords 中注册即可，无需修改 Game 的命令分派代码。
  *
  * @author TCX
  * @version 1.0
  */
-public class Command
+public abstract class Command
 {
-    private String commandWord;
-    private String secondWord;
+    private final String commandWord;
+    private final String secondWord;
 
     /**
      * 创建一条命令。
      *
-     * @param firstWord 命令词，输入无法识别时为空
-     * @param secondWord 命令的第二个单词，没有时为空
+     * @param commandWord 命令词
+     * @param secondWord 命令的第二个单词，没有时为 null
      */
-    public Command(String firstWord, String secondWord)
+    protected Command(String commandWord, String secondWord)
     {
-        commandWord = firstWord;
+        this.commandWord = commandWord;
         this.secondWord = secondWord;
     }
 
     /**
      * 返回命令词。
      *
-     * @return 命令词，输入无法识别时为 null
+     * @return 命令词
      */
     public String getCommandWord()
     {
@@ -47,11 +48,11 @@ public class Command
     /**
      * 判断该命令是否无法识别。
      *
-     * @return 命令词为空时返回 true，否则返回 false
+     * @return 无法识别时返回 true，否则返回 false
      */
     public boolean isUnknown()
     {
-        return (commandWord == null);
+        return false;
     }
 
     /**
@@ -63,4 +64,12 @@ public class Command
     {
         return (secondWord != null);
     }
+
+    /**
+     * 执行该命令。
+     *
+     * @param game 当前游戏对象
+     * @return 游戏是否继续运行；返回 false 表示结束游戏
+     */
+    public abstract boolean execute(Game game);
 }

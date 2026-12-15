@@ -49,12 +49,7 @@ public class Parser
             }
         }
 
-        if(commands.isCommand(word1)) {
-            return new Command(word1, word2);
-        }
-        else {
-            return new Command(null, word2);
-        }
+        return commands.createCommand(word1, word2);
     }
 
     /**

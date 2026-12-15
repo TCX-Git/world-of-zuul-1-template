@@ -59,6 +59,34 @@ public class Game
     }
 
     /**
+     * 返回当前所在的房间。
+     *
+     * @return 当前房间
+     */
+    public Room getCurrentRoom()
+    {
+        return currentRoom;
+    }
+
+    /**
+     * 将当前位置切换到指定房间。
+     *
+     * @param nextRoom 目标房间
+     */
+    public void moveTo(Room nextRoom)
+    {
+        currentRoom = nextRoom;
+    }
+
+    /**
+     * 打印当前支持的所有命令词。
+     */
+    public void showCommands()
+    {
+        parser.showCommands();
+    }
+
+    /**
      *  游戏主控循环，直到用户输入退出命令后结束整个程序.
      */
     public void play()

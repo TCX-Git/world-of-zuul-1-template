@@ -1,24 +1,30 @@
 package cn.edu.whut.sept.zuul;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Function;
+
 /**
- * 该类维护游戏中所有合法的命令词，并提供命令判断与命令列表打印功能。
+ * 该类维护游戏中所有合法的命令词，并根据命令词创建对应的命令对象。
+ * 新增命令时只需在构造函数中注册命令词与命令类的对应关系。
  *
  * @author TCX
  * @version 1.0
  */
 public class CommandWords
 {
-    /** 当前版本支持的所有命令词。 */
-    private static final String[] validCommands = {
-            "go", "quit", "help"
-    };
+    /** 命令词到命令构造函数的映射，保持注册顺序。 */
+    private final Map<String, Function<String, Command>> commands;
 
     /**
-     * 创建一个命令词集合。
+     * 创建命令词集合，并注册当前支持的所有命令。
      */
     public CommandWords()
     {
-        // nothing to do at the moment...
+        commands = new LinkedHashMap<>();
+        commands.put("go", GoCommand::new);
+        commands.put("quit", QuitCommand::new);
+        commands.put("help", HelpCommand::new);
     }
 
     /**
@@ -29,11 +35,24 @@ public class CommandWords
      */
     public boolean isCommand(String aString)
     {
-        for(int i = 0; i < validCommands.length; i++) {
-            if(validCommands[i].equals(aString))
-                return true;
+        return commands.containsKey(aString);
+    }
+
+    /**
+     * 根据命令词和第二个单词创建对应的命令对象。
+     * 命令词不合法时返回无法识别的命令。
+     *
+     * @param commandWord 命令词，可能为 null
+     * @param secondWord 命令的第二个单词，可能为 null
+     * @return 对应的命令对象
+     */
+    public Command createCommand(String commandWord, String secondWord)
+    {
+        Function<String, Command> factory = commands.get(commandWord);
+        if (factory == null) {
+            return new UnknownCommand(secondWord);
         }
-        return false;
+        return factory.apply(secondWord);
     }
 
     /**
@@ -41,7 +60,7 @@ public class CommandWords
      */
     public void showAll()
     {
-        for(String command: validCommands) {
+        for (String command : commands.keySet()) {
             System.out.print(command + "  ");
         }
         System.out.println();
