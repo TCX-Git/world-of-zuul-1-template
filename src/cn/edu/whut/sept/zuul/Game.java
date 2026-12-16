@@ -13,10 +13,15 @@
  */
 package cn.edu.whut.sept.zuul;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 public class Game
 {
     private Parser parser;
     private Room currentRoom;
+    /** 记录之前所在房间的栈，用于 back 回退。 */
+    private final Deque<Room> roomHistory = new ArrayDeque<>();
 
     /**
      * 创建游戏并初始化内部数据和解析器.
@@ -74,13 +79,31 @@ public class Game
     }
 
     /**
-     * 将当前位置切换到指定房间。
+     * 将当前位置切换到指定房间，并把之前的房间记入历史记录。
      *
      * @param nextRoom 目标房间
      */
     public void moveTo(Room nextRoom)
     {
+        roomHistory.push(currentRoom);
         currentRoom = nextRoom;
+    }
+
+    /**
+     * 返回上一个访问过的房间。
+     * 没有可回退的房间时打印提示信息。
+     *
+     * @return 成功回退时返回 true，无法回退时返回 false
+     */
+    public boolean goBack()
+    {
+        if (roomHistory.isEmpty()) {
+            System.out.println("You are at the start. You can't go back.");
+            return false;
+        }
+        currentRoom = roomHistory.pop();
+        System.out.println(currentRoom.getLongDescription());
+        return true;
     }
 
     /**
