@@ -23,6 +23,7 @@ public class CommandWords
     {
         commands = new LinkedHashMap<>();
         commands.put("go", GoCommand::new);
+        commands.put("look", LookCommand::new);
         commands.put("quit", QuitCommand::new);
         commands.put("help", HelpCommand::new);
     }
