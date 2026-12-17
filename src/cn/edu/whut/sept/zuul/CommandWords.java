@@ -28,6 +28,7 @@ public class CommandWords
         commands.put("take", TakeCommand::new);
         commands.put("drop", DropCommand::new);
         commands.put("items", ItemsCommand::new);
+        commands.put("eat", EatCommand::new);
         commands.put("quit", QuitCommand::new);
         commands.put("help", HelpCommand::new);
     }

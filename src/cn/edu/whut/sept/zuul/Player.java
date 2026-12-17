@@ -168,4 +168,14 @@ public class Player
     {
         return maxWeight;
     }
+
+    /**
+     * 增加玩家的负重上限。
+     *
+     * @param amount 增加的重量
+     */
+    public void increaseMaxWeight(int amount)
+    {
+        maxWeight += amount;
+    }
 }

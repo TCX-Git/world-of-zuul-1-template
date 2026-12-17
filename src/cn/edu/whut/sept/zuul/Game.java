@@ -13,10 +13,14 @@
  */
 package cn.edu.whut.sept.zuul;
 
+import java.util.Random;
+
 public class Game
 {
     private Parser parser;
     private Player player;
+    /** 用于随机放置魔法饼干的随机数生成器。 */
+    private final Random random = new Random();
 
     /**
      * 创建游戏并初始化内部数据和解析器.
@@ -28,7 +32,7 @@ public class Game
     }
 
     /**
-     * 创建所有房间对象并连接其出口、放置初始物品，同时创建玩家对象.
+     * 创建所有房间对象并连接其出口、放置初始物品和魔法饼干，同时创建玩家对象.
      */
     private void createRooms()
     {
@@ -59,6 +63,11 @@ public class Game
         theater.addItem(new Item("script", "a worn theater script", 2));
         pub.addItem(new Item("mug", "a heavy beer mug", 3));
         lab.addItem(new Item("key", "a rusty lab key", 1));
+
+        // place a magic cookie in a random room
+        Room[] roomArray = { outside, theater, pub, lab, office };
+        roomArray[random.nextInt(roomArray.length)]
+                .addItem(new Item("cookie", "a magic cookie", 1));
 
         player = new Player("Player", outside, 5);
     }
