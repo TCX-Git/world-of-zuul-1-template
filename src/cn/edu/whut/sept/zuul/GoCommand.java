@@ -33,12 +33,13 @@ public class GoCommand extends Command
             return true;
         }
 
-        Room nextRoom = game.getCurrentRoom().getExit(getSecondWord());
+        Player player = game.getPlayer();
+        Room nextRoom = player.getCurrentRoom().getExit(getSecondWord());
         if (nextRoom == null) {
             System.out.println("There is no door!");
         }
         else {
-            game.moveTo(nextRoom);
+            player.moveTo(nextRoom);
             System.out.println(nextRoom.getLongDescription());
         }
         return true;

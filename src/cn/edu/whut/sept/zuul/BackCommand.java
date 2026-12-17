@@ -28,7 +28,13 @@ public class BackCommand extends Command
     @Override
     public boolean execute(Game game)
     {
-        game.goBack();
+        Room previousRoom = game.getPlayer().goBack();
+        if (previousRoom == null) {
+            System.out.println("You are at the start. You can't go back.");
+        }
+        else {
+            System.out.println(previousRoom.getLongDescription());
+        }
         return true;
     }
 }

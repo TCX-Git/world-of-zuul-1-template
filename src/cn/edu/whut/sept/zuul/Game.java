@@ -13,15 +13,10 @@
  */
 package cn.edu.whut.sept.zuul;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
-
 public class Game
 {
     private Parser parser;
-    private Room currentRoom;
-    /** 记录之前所在房间的栈，用于 back 回退。 */
-    private final Deque<Room> roomHistory = new ArrayDeque<>();
+    private Player player;
 
     /**
      * 创建游戏并初始化内部数据和解析器.
@@ -33,7 +28,7 @@ public class Game
     }
 
     /**
-     * 创建所有房间对象并连接其出口用以构建迷宫.
+     * 创建所有房间对象并连接其出口、放置初始物品，同时创建玩家对象.
      */
     private void createRooms()
     {
@@ -65,45 +60,17 @@ public class Game
         pub.addItem(new Item("mug", "a heavy beer mug", 3));
         lab.addItem(new Item("key", "a rusty lab key", 1));
 
-        currentRoom = outside;  // start game outside
+        player = new Player("Player", outside, 5);
     }
 
     /**
-     * 返回当前所在的房间。
+     * 返回游戏中的玩家。
      *
-     * @return 当前房间
+     * @return 玩家对象
      */
-    public Room getCurrentRoom()
+    public Player getPlayer()
     {
-        return currentRoom;
-    }
-
-    /**
-     * 将当前位置切换到指定房间，并把之前的房间记入历史记录。
-     *
-     * @param nextRoom 目标房间
-     */
-    public void moveTo(Room nextRoom)
-    {
-        roomHistory.push(currentRoom);
-        currentRoom = nextRoom;
-    }
-
-    /**
-     * 返回上一个访问过的房间。
-     * 没有可回退的房间时打印提示信息。
-     *
-     * @return 成功回退时返回 true，无法回退时返回 false
-     */
-    public boolean goBack()
-    {
-        if (roomHistory.isEmpty()) {
-            System.out.println("You are at the start. You can't go back.");
-            return false;
-        }
-        currentRoom = roomHistory.pop();
-        System.out.println(currentRoom.getLongDescription());
-        return true;
+        return player;
     }
 
     /**
@@ -142,6 +109,6 @@ public class Game
         System.out.println("World of Zuul is a new, incredibly boring adventure game.");
         System.out.println("Type 'help' if you need help.");
         System.out.println();
-        System.out.println(currentRoom.getLongDescription());
+        System.out.println(player.getCurrentRoom().getLongDescription());
     }
 }

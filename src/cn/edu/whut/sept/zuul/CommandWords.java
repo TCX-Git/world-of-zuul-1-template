@@ -25,6 +25,9 @@ public class CommandWords
         commands.put("go", GoCommand::new);
         commands.put("back", BackCommand::new);
         commands.put("look", LookCommand::new);
+        commands.put("take", TakeCommand::new);
+        commands.put("drop", DropCommand::new);
+        commands.put("items", ItemsCommand::new);
         commands.put("quit", QuitCommand::new);
         commands.put("help", HelpCommand::new);
     }
